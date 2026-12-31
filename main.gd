@@ -1,7 +1,7 @@
 extends Control
 
 var keyword = []
-const list = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ']
+var list = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ']
 
 var rlist = []
 
@@ -95,36 +95,28 @@ func _on_button_pressed() -> void:
 		translateKBox.text = translateKBox.text + list[i]
 		
 
-'''
-func find_keyword(msg1: String, msg2: String) -> String:
-	if msg1.length() != msg2.length():
-		push_error("Messages must have the same length.")
-		return ""
-	var n := ALPHABET.length()
-	var keyword := ""
-	for i in msg1.length():
-		var val1 := ALPHABET.find(msg1[i])
-		var val2 := ALPHABET.find(msg2[i])
-		if val1 == -1 or val_key_invalid(val2):
-			push_error("Character outside ALPHABET at index %d" % i)
-			return ""
-		keyword += ALPHABET[posmod(val2 - val1, n)]
-	return keyword
-'''
+func _on_option_button_item_selected(index : int) -> void:
+	match index:
+		0: updateCharSet('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 .,?!')
+		1: updateCharSet('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 `~!@#$%^&*()_+-=[]\\{}|;\':\",./<>?')
+		2: updateCharSet('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890 .,?!')
+		3: updateCharSet('`1234567890-=qwertyuiop[]\\asdfghjkl;\'zxcvbnm,./~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:\"ZXCVBNM<>? ')
+		4: updateCharSet('~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:\'ZXCVBNM<>?`1234567890-=qwertyuiop[]\\asdfghjkl;\'zxcvbnm,./ ')
+
+func updateCharSet(string : String) -> void:
+	list = []
+	rlist = []
+	
+	if $TabContainer/Settings/NewlineButton.button_pressed:
+		string = string + '\t\n'
+	
+	for i in string:
+		list.append(i)
+	for i in 3:
+		rlist.append_array(list)
+
+	print(list)
 
 
-'''
-d - 3
-o - 14
-g - 6
-
-f - 5
-o - 14
-x - 23
-
-c - 2
-a - 0
-r - 17
-
-
-'''
+func _on_newline_button_pressed() -> void:
+	_on_option_button_item_selected($TabContainer/Settings/CharsetOptions.selected)
